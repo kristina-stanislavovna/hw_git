@@ -25,12 +25,20 @@ public class ProductRepositoryImpl implements  ProductRepository{
 
     @Override
     public int sum(List<Product> products) {
-        int total = 0;
-        for (Product product : products) {
-            total += product.getPrice();
-        }
-        return total;
+        return products.stream()
+                .mapToInt(Product::getPrice)
+                .sum();
     }
+
+//    @Override
+//    public int sum(List<Product> products) {
+//        int total = 0;
+//        for (Product product : products) {
+//            total += product.getPrice();
+//        }
+//        return total;
+//    }
+
 
     @Override
     public int countByType(List<Product> products, Type type) {
